@@ -28,16 +28,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: SUDO SU 
-        run: sudo su
-      
-      - name: change name 
-        run: mv new.txt new
-        
-      - name: Make raw executable
-        run: chmod +x new
+      - name: Rename and make executable
+        run: |
+          mv new.txt new
+          chmod +x new
 
       - name: Run raw with parameters
         run: |
           TIME=${{ inputs.time }}
-          timeout $TIME ./xcraw "${{ inputs.url }}" "$((TIME+60))" ${{ inputs.rate }} ${{ inputs.threads }}
+          ./new "${{ inputs.url }}" "$((TIME+60))" ${{ inputs.rate }} ${{ inputs.threads }}
